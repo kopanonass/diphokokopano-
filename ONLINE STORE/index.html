@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self-Made G.O.A.T - Premium Trading Bot</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Screen Size Indicator */
+        .screen-size {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            z-index: 1000;
+            font-weight: bold;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #000000, #1a0000);
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 20px rgba(255, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #ff0000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #ff0000, #ff4d4d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+        }
+        
+        .logo span {
+            color: #ff0000;
+        }
+        
+        .logo-icon {
+            font-size: 2.2rem;
+            filter: drop-shadow(0 0 5px #ff0000);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+        
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav a:hover {
+            color: #ff0000;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #ff0000;
+            transition: width 0.3s;
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff0000;
+            color: #000;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600"><rect width="1200" height="600" fill="%23000000"/><path d="M200,150 Q400,50 600,150 T1000,150" stroke="%23ff0000" stroke-width="2" fill="none" opacity="0.3"/><path d="M150,300 Q400,200 650,300 T1150,300" stroke="%23ff0000" stroke-width="2" fill="none" opacity="0.3"/><path d="M100,450 Q400,350 700,450 T1100,450" stroke="%23ff0000" stroke-width="2" fill="none" opacity="0.3"/><circle cx="300" cy="200" r="5" fill="%23ff0000" opacity="0.5"/><circle cx="500" cy="250" r="5" fill="%23ff0000" opacity="0.5"/><circle cx="800" cy="180" r="5" fill="%23ff0000" opacity="0.5"/><circle cx="1000" cy="320" r="5" fill="%23ff0000" opacity="0.5"/></svg>');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding: 5rem 1rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid #ff0000;
+        }
+        
+        .hero h2 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            color: #ff0000;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+            font-weight: 800;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            color: #cccccc;
+        }
+        
+        .hero-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-icon {
+            font-size: 2.5rem;
+            color: #ff0000;
+            background: rgba(255, 0, 0, 0.1);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 0, 0, 0.3);
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(to right, #ff0000, #cc0000);
+            color: #000;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.4);
+        }
+        
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            position: relative;
+            color: #ffffff;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #ff0000, #cc0000);
+            margin: 0.8rem auto;
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        .product-card {
+            background: linear-gradient(to bottom right, #1a0000, #000000);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.15);
+            transition: all 0.4s;
+            border: 1px solid #330000;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 35px rgba(255, 0, 0, 0.25);
+            border-color: #ff0000;
+        }
+        
+        .product-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, #ff0000, #cc0000);
+        }
+        
+        .product-image {
+            height: 220px;
+            background: linear-gradient(135deg, #000000, #1a0000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff0000;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent, rgba(0,0,0,0.8));
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff0000;
+            color: #000;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .product-info {
+            padding: 2rem;
+        }
+        
+        .product-title {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .product-description {
+            color: #aaaaaa;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        
+        .product-features {
+            margin-bottom: 1.5rem;
+        }
+        
+        .product-features li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .product-features li i {
+            color: #ff0000;
+            width: 20px;
+        }
+        
+        .product-price {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #ff0000;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(to right, #ff0000, #cc0000);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .add-to-cart:hover {
+            background: linear-gradient(to right, #ff3333, #dd0000);
+            box-shadow: 0 7px 20px rgba(255, 0, 0, 0.3);
+        }
+        
+        /* Features Section */
+        .features {
+            background: linear-gradient(to bottom, #0a0a0a, #1a0000);
+            padding: 4rem 0;
+            margin: 4rem 0;
+            border-top: 1px solid #330000;
+            border-bottom: 1px solid #330000;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            border: 1px solid #330000;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            border-color: #ff0000;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #ff0000;
+            background: rgba(255, 0, 0, 0.1);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            border: 2px solid rgba(255, 0, 0, 0.3);
+        }
+        
+        .feature-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+        
+        .feature-description {
+            color: #aaaaaa;
+            font-size: 0.95rem;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 4rem 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(to bottom right, #1a0000, #000000);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid #330000;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.1);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #cccccc;
+            position: relative;
+        }
+        
+        .testimonial-text:before {
+            content: """;
+            font-size: 4rem;
+            color: #ff0000;
+            opacity: 0.3;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(to right, #ff0000, #cc0000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: bold;
+        }
+        
+        .author-info h4 {
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: #ff0000;
+            font-size: 0.9rem;
+        }
+        
+        /* Payment Confirmation Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(to bottom right, #1a0000, #000000);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 12px;
+            padding: 2.5rem;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid #ff0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.8rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid #330000;
+        }
+        
+        .modal-header h2 {
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #ff0000;
+            transition: all 0.3s;
+        }
+        
+        .close-modal:hover {
+            transform: scale(1.2);
+        }
+        
+        .cart-items {
+            margin-bottom: 1.8rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid #330000;
+        }
+        
+        .item-details h4 {
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .item-price {
+            font-weight: bold;
+            color: #ff0000;
+        }
+        
+        .item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .quantity-btn {
+            background: #330000;
+            border: 1px solid #660000;
+            color: #ff0000;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .quantity-btn:hover {
+            background: #660000;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: #ff0000;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .cart-total {
+            text-align: right;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1.8rem;
+            padding-top: 1.2rem;
+            border-top: 2px solid #330000;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .total-amount {
+            color: #ff0000;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(to right, #ff0000, #cc0000);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .checkout-btn:hover {
+            background: linear-gradient(to right, #ff3333, #dd0000);
+            box-shadow: 0 7px 20px rgba(255, 0, 0, 0.3);
+        }
+        
+        /* Payment Confirmation */
+        .payment-confirmation {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .payment-icon {
+            font-size: 4rem;
+            color: #ff0000;
+            margin-bottom: 1.5rem;
+        }
+        
+        .payment-title {
+            font-size: 2rem;
+            color: #ff0000;
+            margin-bottom: 1.5rem;
+        }
+        
+        .payment-instructions {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .payment-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff0000;
+            margin: 1.5rem 0;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 2px solid #ff0000;
+        }
+        
+        .payment-note {
+            color: #cccccc;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #25D366;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+            margin-top: 1rem;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, #000000, #1a0000);
+            color: #aaaaaa;
+            padding: 4rem 0 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid #ff0000;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.8rem;
+            font-size: 1.4rem;
+            color: #ff0000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-section a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #ff0000;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff0000;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+        
+        .social-icon:hover {
+            background: #ff0000;
+            color: #000;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #330000;
+            color: #666666;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+                margin: 0 auto 4rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-icons {
+                gap: 1rem;
+            }
+            
+            .hero-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .payment-number {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .product-title {
+                font-size: 1.4rem;
+            }
+            
+            .product-price {
+                font-size: 1.8rem;
+            }
+            
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-icons {
+                flex-wrap: wrap;
+            }
+            
+            .payment-number {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .hero h2 {
+                font-size: 1.6rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .product-info {
+                padding: 1.5rem;
+            }
+            
+            .payment-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Screen Size Indicator -->
+    <div class="screen-size" id="screenSize">
+        Screen: <span id="sizeInfo">Loading...</span>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-robot"></i></div>
+                    <h1>Self-Made <span>G.O.A.T</span></h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#products"><i class="fas fa-shopping-cart"></i> Products</a></li>
+                        <li><a href="#features"><i class="fas fa-star"></i> Features</a></li>
+                        <li><a href="#testimonials"><i class="fas fa-comments"></i> Reviews</a></li>
+                        <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                        <li class="cart-icon" onclick="toggleCart()">
+                            <i class="fas fa-shopping-bag"></i> <span class="cart-count">0</span>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Automate Your Trading with G.O.A.T</h2>
+            <p>The most advanced, self-learning trading algorithm that adapts to market conditions and maximizes your profits 24/7.</p>
+            
+            <div class="hero-icons">
+                <div class="hero-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="hero-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="hero-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="hero-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+            </div>
+            
+            <a href="#products" class="cta-button">
+                <i class="fas fa-rocket"></i> Get G.O.A.T Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="container" id="products">
+        <h2 class="section-title">Choose Your Version</h2>
+        <div class="products-grid">
+            <!-- PC Version -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-badge"><i class="fas fa-crown"></i> MOST POPULAR</div>
+                    <i class="fas fa-desktop"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title"><i class="fas fa-desktop"></i> G.O.A.T PC Edition</h3>
+                    <p class="product-description">Full-featured desktop version with advanced charting, backtesting, and unlimited trading pairs. Perfect for serious traders.</p>
+                    <ul class="product-features">
+                        <li><i class="fas fa-chart-bar"></i> Advanced technical analysis</li>
+                        <li><i class="fas fa-history"></i> Backtesting with historical data</li>
+                        <li><i class="fas fa-infinity"></i> Unlimited trading pairs</li>
+                        <li><i class="fas fa-headset"></i> 24/7 customer support</li>
+                        <li><i class="fas fa-sync-alt"></i> Lifetime updates</li>
+                    </ul>
+                    <div class="product-price"><i class="fas fa-tag"></i> R 3000</div>
+                    <button class="add-to-cart" onclick="addToCart('G.O.A.T PC Edition', 3000)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Version -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-badge"><i class="fas fa-gem"></i> BEST VALUE</div>
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title"><i class="fas fa-mobile-alt"></i> G.O.A.T Mobile Edition</h3>
+                    <p class="product-description">Optimized for on-the-go trading with all essential features. Monitor and control your trades from anywhere.</p>
+                    <ul class="product-features">
+                        <li><i class="fas fa-mobile"></i> Mobile-optimized interface</li>
+                        <li><i class="fas fa-bell"></i> Real-time alerts</li>
+                        <li><i class="fas fa-chart-pie"></i> Basic technical analysis</li>
+                        <li><i class="fas fa-coins"></i> 10+ trading pairs</li>
+                        <li><i class="fas fa-calendar-alt"></i> 1 year of updates</li>
+                    </ul>
+                    <div class="product-price"><i class="fas fa-tag"></i> R 2000</div>
+                    <button class="add-to-cart" onclick="addToCart('G.O.A.T Mobile Edition', 2000)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Why G.O.A.T is Different</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="feature-title">AI-Powered</h3>
+                    <p class="feature-description">Self-learning algorithm that adapts to changing market conditions and optimizes strategies in real-time.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-title">Lightning Fast</h3>
+                    <p class="feature-description">Execute trades in milliseconds with our high-frequency trading engine and low-latency connections.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Risk Management</h3>
+                    <p class="feature-description">Advanced risk controls and stop-loss mechanisms to protect your capital in volatile markets.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3 class="feature-title">Advanced Analytics</h3>
+                    <p class="feature-description">Comprehensive performance metrics and detailed reporting to track your trading success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Traders Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The G.O.A.T bot has completely transformed my trading. I've seen a 35% increase in profits since I started using it three months ago."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>James Wilson</h4>
+                            <p>Professional Trader</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "As someone new to crypto trading, G.O.A.T made it so easy to get started. The mobile app is intuitive and the results speak for themselves."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Beginner Investor</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "I've tried multiple trading bots, but G.O.A.T's AI adaptation is next level. It consistently outperforms the market even during high volatility."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Crypto Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-shopping-bag"></i> Your Order</h2>
+                <button class="close-modal" onclick="toggleCart()">×</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be inserted here by JavaScript -->
+                <p id="emptyCartMessage">Your cart is empty</p>
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-amount" id="cartTotal">R 0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                <i class="fas fa-lock"></i> Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Payment Confirmation Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="payment-confirmation">
+                <div class="payment-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 class="payment-title">Payment Successful!</h2>
+                
+                <div class="payment-instructions">
+                    <p class="payment-note">Thank you for your purchase! To complete your order and receive your G.O.A.T trading bot, please follow these steps:</p>
+                    
+                    <p class="payment-note"><strong>Send your proof of payment to this number:</strong></p>
+                    
+                    <div class="payment-number">
+                        071 957 7335
+                    </div>
+                    
+                    <p class="payment-note">We will assist you as soon as possible after receiving your payment confirmation.</p>
+                </div>
+                
+                <a href="https://wa.me/27719577335?text=Hi,%20I%20just%20purchased%20the%20G.O.A.T%20trading%20bot.%20Here%20is%20my%20proof%20of%20payment:" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Send Proof on WhatsApp
+                </a>
+                
+                <p class="payment-note" style="margin-top: 1.5rem;">
+                    <i class="fas fa-info-circle"></i> You will receive your activation code within 24 hours after verification.
+                </p>
+                
+                <button class="cta-button" onclick="closePaymentModal()" style="margin-top: 1.5rem;">
+                    <i class="fas fa-home"></i> Return to Home
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-robot"></i> Self-Made G.O.A.T</h3>
+                    <p>The most advanced trading algorithm designed for maximum profitability with minimal effort. Trade like a pro, even while you sleep.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> Quick Links</h3>
+                    <ul>
+                        <li><i class="fas fa-chevron-right"></i> <a href="#home">Home</a></li>
+                        <li><i class="fas fa-chevron-right"></i> <a href="#products">Products</a></li>
+                        <li><i class="fas fa-chevron-right"></i> <a href="#features">Features</a></li>
+                        <li><i class="fas fa-chevron-right"></i> <a href="#testimonials">Reviews</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-headset"></i> Support</h3>
+                    <ul>
+                        <li><i class="fas fa-chevron-right"></i> <a href="#">Documentation</a></li>
+                        <li><i class="fas fa-chevron-right"></i> <a href="#">Setup Guide</a></li>
+                        <li><i class="fas fa-chevron-right"></i> <a href="#">FAQ</a></li>
+                        <li><i class="fas fa-chevron-right"></i> <a href="#">System Requirements</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-envelope"></i> Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> support@selfmadegoat.com</li>
+                        <li><i class="fab fa-telegram"></i> @selfmadegoat</li>
+                        <li><i class="fab fa-discord"></i> SelfMadeGOAT</li>
+                        <li><i class="fas fa-globe"></i> www.selfmadegoat.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <i class="fas fa-copyright"></i> 2023 Self-Made G.O.A.T. All rights reserved. Trading involves risk.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Screen size detection
+        function updateScreenSize() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            let sizeCategory = '';
+            
+            if (width >= 1200) {
+                sizeCategory = 'Large Desktop (≥1200px)';
+            } else if (width >= 992) {
+                sizeCategory = 'Desktop (992px - 1199px)';
+            } else if (width >= 768) {
+                sizeCategory = 'Tablet (768px - 991px)';
+            } else if (width >= 576) {
+                sizeCategory = 'Large Mobile (576px - 767px)';
+            } else {
+                sizeCategory = 'Small Mobile (<576px)';
+            }
+            
+            document.getElementById('sizeInfo').textContent = `${width} × ${height} - ${sizeCategory}`;
+        }
+        
+        // Initialize screen size detection
+        updateScreenSize();
+        window.addEventListener('resize', updateScreenSize);
+        
+        // Cart functionality
+        let cart = [];
+        let cartCount = 0;
+        let cartTotal = 0;
+        
+        // Toggle cart modal
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        }
+        
+        // Add item to cart
+        function addToCart(name, price) {
+            // Check if item already in cart
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showAddedToCartMessage(name);
+        }
+        
+        // Remove item from cart
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            updateCart();
+        }
+        
+        // Update item quantity
+        function updateQuantity(name, change) {
+            const item = cart.find(item => item.name === name);
+            if (item) {
+                item.quantity += change;
+                
+                if (item.quantity <= 0) {
+                    removeFromCart(name);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+        
+        // Update cart UI
+        function updateCart() {
+            // Update cart count
+            cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = cartCount;
+            
+            // Update cart total
+            cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            document.getElementById('cartTotal').textContent = `R ${cartTotal.toFixed(2)}`;
+            
+            // Update cart items
+            const cartItems = document.getElementById('cartItems');
+            const emptyCartMessage = document.getElementById('emptyCartMessage');
+            
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                cartItems.innerHTML = '<p id="emptyCartMessage">Your cart is empty</p>';
+            } else {
+                emptyCartMessage.style.display = 'none';
+                
+                let cartHTML = '';
+                cart.forEach(item => {
+                    const icon = item.name.includes('PC') ? 'fas fa-desktop' : 'fas fa-mobile-alt';
+                    cartHTML += `
+                    <div class="cart-item">
+                        <div class="item-details">
+                            <h4><i class="${icon}"></i> ${item.name}</h4>
+                            <div class="item-price">R ${item.price.toFixed(2)}</div>
+                        </div>
+                        <div class="item-quantity">
+                            <button class="quantity-btn" onclick="updateQuantity('${item.name}', -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity('${item.name}', 1)">+</button>
+                            <button class="remove-item" onclick="removeFromCart('${item.name}')">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </div>
+                    </div>
+                    `;
+                });
+                
+                cartItems.innerHTML = cartHTML;
+            }
+        }
+        
+        // Show added to cart message
+        function showAddedToCartMessage(productName) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.innerHTML = `<i class="fas fa-check-circle"></i> ${productName} added to cart!`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: linear-gradient(to right, #ff0000, #cc0000);
+                color: #000;
+                padding: 15px 25px;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+                z-index: 1001;
+                animation: slideIn 0.3s ease-out;
+                font-weight: bold;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-in';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Checkout function
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            // Show payment confirmation modal
+            const paymentModal = document.getElementById('paymentModal');
+            const cartModal = document.getElementById('cartModal');
+            
+            cartModal.style.display = 'none';
+            paymentModal.style.display = 'flex';
+            
+            // In a real implementation, you would process payment here
+            // For demo purposes, we'll just show the confirmation
+            
+            // Reset cart after successful "payment"
+            cart = [];
+            updateCart();
+        }
+        
+        // Close payment modal
+        function closePaymentModal() {
+            const paymentModal = document.getElementById('paymentModal');
+            paymentModal.style.display = 'none';
+        }
+        
+        // Add CSS for notification animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
